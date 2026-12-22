@@ -6179,13 +6179,13 @@ thunar_window_selection_changed (ThunarWindow *window)
           g_signal_connect_swapped (G_OBJECT (window->preview_image_file), "thumbnail-updated", G_CALLBACK (thunar_window_finished_thumbnailing), window);
           g_signal_connect_swapped (G_OBJECT (window->preview_image_file), "destroy", G_CALLBACK (thunar_window_preview_file_destroyed), window);
 
-          state = thunar_file_get_thumb_state (window->preview_image_file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
+          state = thunar_file_get_thumb_state (window->preview_image_file, THUNAR_THUMBNAIL_SIZE_X_LARGE);
 
           if (state == THUNAR_FILE_THUMB_STATE_UNKNOWN)
-            thunar_file_request_thumbnail (window->preview_image_file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
+            thunar_file_request_thumbnail (window->preview_image_file, THUNAR_THUMBNAIL_SIZE_X_LARGE);
           else if (state == THUNAR_FILE_THUMB_STATE_READY)
             {
-              const gchar *thumbnail_path = thunar_file_get_thumbnail_path (window->preview_image_file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
+              const gchar *thumbnail_path = thunar_file_get_thumbnail_path (window->preview_image_file, THUNAR_THUMBNAIL_SIZE_X_LARGE);
               if (thumbnail_path != NULL)
                 window->preview_image_pixbuf = gdk_pixbuf_new_from_file (thumbnail_path, NULL);
             }
@@ -6205,10 +6205,10 @@ thunar_window_finished_thumbnailing (ThunarWindow       *window,
 {
   _thunar_return_if_fail (THUNAR_IS_WINDOW (window));
 
-  if (file == window->preview_image_file && size == THUNAR_THUMBNAIL_SIZE_XX_LARGE)
+  if (file == window->preview_image_file && size == THUNAR_THUMBNAIL_SIZE_X_LARGE)
     {
       /* there is no guarantee that the thumbnail will exist, the type of the selected file might be unsupported by the thumbnailer */
-      const gchar *path = thunar_file_get_thumbnail_path (file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
+      const gchar *path = thunar_file_get_thumbnail_path (file, THUNAR_THUMBNAIL_SIZE_X_LARGE);
       if (path == NULL)
         return;
 
