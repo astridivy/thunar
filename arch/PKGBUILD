@@ -22,6 +22,9 @@ options=('!debug')
 source=("thunar::git+file://${startdir%/arch}#branch=ivy")
 sha256sums=('SKIP')
 
+# libtool runs $RM and expects `rm -f`; an exported RM breaks it.
+unset RM
+
 prepare() {
   cd thunar
   NOCONFIGURE=1 ./autogen.sh
